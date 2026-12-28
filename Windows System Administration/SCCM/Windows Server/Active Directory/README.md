@@ -12,11 +12,11 @@ Instead of managing every computer separately, the IT team can use Active Direct
 
 ## 2. What can we do with Active Directory?
 
-a. User Creation: Create a new employee's login account.
-b. Password Reset: Reset an employee's forgotten password.
-c. Account Unlock: Unlock a locked user account.
-d. Group Management: Add users to groups like HR, IT and Finance.
-e. Domain Join: Connect a company computer to the company domain.
+1. User Creation: Create a new employee's login account.
+2. Password Reset: Reset an employee's forgotten password.
+3. Account Unlock: Unlock a locked user account.
+4. Group Management: Add users to groups like HR, IT and Finance.
+5. Domain Join: Connect a company computer to the company domain.
 
 ## 3. What is Group Policy (GPO)?
 
@@ -30,11 +30,11 @@ In the same way, an IT administrator can create rules for company computers usin
 
 Examples of Group Policy:
 
-a. Password Policy: Set password requirements.
-b. USB Blocking: Prevent users from using USB drives.
-c. Screen Lock: Automatically lock the computer after some idle time.
-d. Wallpaper Policy: Set a common company wallpaper.
-e. Software Restrictions: Prevent users from running restricted applications.
+1. Password Policy: Set password requirements.
+2. USB Blocking: Prevent users from using USB drives.
+3. Screen Lock: Automatically lock the computer after some idle time.
+4. Wallpaper Policy: Set a common company wallpaper.
+5. Software Restrictions: Prevent users from running restricted applications.
 
 ## 4. Remember in Simple Words
 

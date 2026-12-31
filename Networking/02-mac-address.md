@@ -1,59 +1,194 @@
-# What is a MAC Address?
+# MAC Address (Media Access Control Address)
 
-MAC stands for Media Access Control.
+## 1. What is a MAC Address?
 
-A MAC Address is an address assigned to a network interface.
+MAC stands for **Media Access Control**.
 
-It helps identify a device on a local network.
+A MAC address is a unique address assigned to a Network Interface Card (NIC). It is used to identify a device on a local network (LAN).
 
-### Simple Example
+We can also call a MAC address:
 
-Think of a MAC Address like an identity number of a network device.
+- Physical Address
+- Hardware Address
+- BIA (Burned-In Address)
 
-Every network interface usually has its own MAC Address.
+You can see the MAC address on your laptop, mobile phone, network card, switch, and router interfaces.
 
-For example, a laptop may have:
-- One MAC Address for Wi-Fi.
-- One MAC Address for Ethernet.
+## 2. What is a Network Interface Card (NIC)?
 
-### Example of a MAC Address
+NIC stands for **Network Interface Card**.
 
-`00:1A:2B:3C:4D:5E`
+It is the hardware that allows a device to connect to a network.
 
-### What is the use of a MAC Address?
+There are different ways to connect a laptop to a network:
 
-A MAC Address helps devices communicate on the same local network.
+1. **Ethernet:** Using an Ethernet port (RJ45 connector) and network cable.
+2. **Wi-Fi:** Using a wireless network connection.
+3. **Bluetooth:** Bluetooth can also provide network connectivity through supported features like tethering.
+
+Each network interface has its own MAC address.
 
 For example:
 
-Your laptop sends data to a printer connected to the same network.
+- Ethernet adapter has one MAC address.
+- Wi-Fi adapter has another MAC address.
+- Bluetooth adapter can also have its own MAC address.
 
-The Switch uses MAC addresses to send the data to the correct device.
+If we replace a physical network card, its hardware MAC address will normally be different.
 
-### How to Check MAC Address in Linux
+## 3. MAC Address Size
 
-Command:
+A MAC address contains **48 bits (6 bytes)**.
+
+Calculation:
+
+- 1 byte = 8 bits
+- 48 bits / 8 = 6 bytes
+
+A MAC address is written using 12 hexadecimal characters.
+
+For example:
+
+`34:AB:CD:EF:69:49`
+
+Here:
+
+- 1 hexadecimal character = 4 bits
+- 12 hexadecimal characters × 4 = 48 bits
+
+## 4. MAC Address Structure
+
+A MAC address is divided into two parts:
+
+1. OUI (Organizationally Unique Identifier) – First 24 bits.
+2. Device Identifier – Last 24 bits.
+
+Example:
+
+`34:AB:CD:EF:69:49`
+
+| Part | Value | Meaning |
+|---|---|---|
+| OUI | 34:AB:CD | Identifies the registered manufacturer |
+| Device Identifier | EF:69:49 | Identifies the network interface within the manufacturer's allocation |
+
+The first 24 bits identify the manufacturer or organization that owns the registered OUI.
+
+The remaining 24 bits are used to identify the network interface within that allocation.
+
+**Note:** The manufacturer-specific part is not necessarily the same for every device. It is used to provide different addresses.
+
+## 5. What is OUI?
+
+OUI stands for **Organizationally Unique Identifier**.
+
+It is the first 24 bits of a MAC address.
+
+OUI helps identify the manufacturer of a network interface.
+
+For example, the OUI can identify manufacturers such as:
+
+- Cisco
+- Intel
+- Dell
+
+The IEEE (Institute of Electrical and Electronics Engineers) manages MAC address allocations and assigns OUIs to organizations.
+
+## 6. MAC Address Formats
+
+A MAC address can be displayed in different formats.
+
+For example:
+
+**Format 1 – Colon-separated:**
+
+`34:AB:CD:EF:69:49`
+
+**Format 2 – Hyphen-separated:**
+
+`34-AB-CD-EF-69-49`
+
+**Format 3 – Cisco format:**
+
+`34AB.CDEF.6949`
+
+All three formats represent the same MAC address. Only the way of writing it is different.
+
+## 7. MAC Address in Switches and Routers
+
+**Switch:**
+
+A network switch has its own MAC address for management, and its physical Ethernet interfaces also have MAC addresses.
+
+A switch uses MAC addresses to forward Ethernet frames to the correct devices.
+
+**Router:**
+
+A router has different network interfaces, and each Ethernet interface generally has its own MAC address.
+
+For example:
+
+- GigabitEthernet 0/0
+- GigabitEthernet 0/1
+
+Each interface can have a different MAC address.
+
+A router uses MAC addresses to communicate with devices on the local network.
+
+## 8. How to Find a MAC Address in Windows
+
+Follow these steps:
+
+**Step 1:** Open Command Prompt (CMD).
+
+**Step 2:** Run CMD as Administrator.
+
+**Step 3:** Type the following command:
 
 ```bash
-ip link
+ipconfig /all
 ```
 
-This command shows network interfaces and their MAC addresses.
+**Step 4:** Press Enter.
 
-### Difference Between IP Address and MAC Address
+You will see network adapter details.
 
-**IP Address:**
-- Used to identify a device on an IP network.
-- Helps data travel between networks.
-- Can change.
+Look for:
 
-**MAC Address:**
-- Identifies a network interface.
-- Used for communication on a local network.
-- Usually assigned to the network interface.
+`Physical Address`
 
-### Interview Question
+Example:
 
-**Q: What is a MAC Address?**
+```text
+Ethernet adapter:
 
-A MAC Address is an address assigned to a network interface. It helps identify devices on a local network.
+Description . . . . . : Intel Ethernet Connection
+Physical Address . . . : 34-AB-CD-EF-69-49
+IPv4 Address . . . . . : 192.168.1.10
+```
+
+The Physical Address shown here is the MAC address of that network adapter.
+
+## 9. MAC Address vs IP Address
+
+| MAC Address | IP Address |
+|---|---|
+| Used to identify a network interface on a local network | Used to identify a device or interface at the IP network layer |
+| Works at Layer 2 (Data Link Layer) | Works at Layer 3 (Network Layer) |
+| Usually assigned by the manufacturer or administrator | Assigned manually or through DHCP |
+| 48 bits for a standard MAC-48 address | IPv4 is 32 bits and IPv6 is 128 bits |
+| Example: 34:AB:CD:EF:69:49 | Example: 192.168.1.10 |
+
+## 10. Important Points to Remember
+
+- MAC stands for Media Access Control.
+- MAC address is also called Physical Address or Hardware Address.
+- A standard MAC-48 address contains 48 bits or 6 bytes.
+- It is written using 12 hexadecimal characters.
+- First 24 bits represent the OUI.
+- Last 24 bits identify the network interface within the assigned address block.
+- Every network interface can have its own MAC address.
+- MAC addresses are used for communication within a local network.
+- We can check the MAC address in Windows using `ipconfig /all`.
+- A MAC address can be changed or spoofed through software, so it is not always permanently fixed.
+

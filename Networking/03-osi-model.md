@@ -1,5 +1,96 @@
 # OSI Model Explained
+# OSI Model
 
+## Introduction
+- OSI means Open Systems Interconnection.
+- Started in 1976.
+- Created by ISO (International Organization for Standardization).
+- Developed in 1986.
+- It is a reference model.
+- Practically, we have implemented the TCP/IP model.
+- OSI model has 7 layers.
+
+## Sender and Receiver
+- On the sender side, data starts from Layer 7 (Application Layer) and goes down to Layer 1 (Physical Layer).
+- On the receiver side, data starts from Layer 1 (Physical Layer) and goes up to Layer 7 (Application Layer).
+
+## Example to Understand OSI Model
+Consider a company having 7 employees.
+Each employee has their own work to do.
+
+### 7. Application Layer - Andy (CEO)
+- Andy is the CEO. He understands French language.
+- This layer provides an interface to the user.
+- User will do the task here.
+- Example apps: Gmail, where you send mail to others.
+- Protocols: HTTP, FTP, Telnet
+
+Andy said to Parvez, "I need to send 400 pages to another company (XYZ). Please send it now. In the evening, confirm with that company if the data is received or not."
+
+Remaining layers are employees.
+
+### 6. Presentation Layer - Parvez
+- Parvez saw that all 400 pages are in French, but the other company is Indian.
+- So Parvez converted French language to English language for all 400 pages.
+- This layer decides how data needs to be presented.
+- Example: Prof.txt, Prof.mp4 - using extension, we get to know how to present the file.
+- Encryption and Decryption is done here.
+
+Parvez transferred the task to Sameer.
+
+### 5. Session Layer - Sameer
+- Sameer called that company to check if the company is open or not, so he can send 400 pages to them.
+- He told the person with the same post as him, "Please confirm to us in the evening if the document is received."
+- This is an end-to-end layer.
+- The process goes on until it reaches the receiver's session layer.
+- If anything is lost in between, you will get to know here.
+
+Sameer transferred the task to Tanveer.
+
+### 4. Transport Layer - Tanveer
+- As 400 pages are important, Tanveer divided 400 pages into 100 blocks / segments.
+- He labelled those segments.
+- He created segments because if he sends 400 pages directly and it gets lost, it will be a problem.
+- Segmentation is done here.
+- This layer provides connection between software layers and hardware layers.
+- Port numbers are used here.
+- 2 Protocols: TCP and UDP
+
+Tanveer transferred the task to Naveen.
+
+### 3. Network Layer - Naveen
+- Naveen added "To" and "From" addresses on the packet.
+- He told the driver, "Go in this direction and give those documents to that company."
+- Naveen provides the route.
+- Routers work here.
+- IP address is used here: Source IP, Destination IP.
+- Here we use Packet.
+
+Naveen transferred the task to Dinesh.
+
+### 2. Data Link Layer - Dinesh
+- Dinesh saw that envelopes are open. As this is confidential, he put Fevicol and sealed it.
+- Used for error detection and correction.
+- Flow control is done here.
+- MAC address is used here.
+- Here we use Frames.
+
+Dinesh transferred the task to Pavan.
+
+### 1. Physical Layer - Pavan
+- Pavan is a driver.
+- He goes to that company and gives the document.
+- Data is converted into bits and transmitted using wire medium.
+
+## Receiver Side
+In the other company:
+1. Receptionist (Physical Layer) receives the data and informs the next department.
+2. Data Link Layer checks if the envelope is sealed properly.
+3. Network Layer checks if "To" and "From" addresses are correct.
+4. Transport Layer counts the envelopes and arranges them in sequence order.
+5. Session Layer calls Sameer to confirm.
+6. Presentation Layer converts the language back.
+7. Finally, the Boss (Application Layer) will read the data.
 ## 1. What is the OSI Model?
 
 OSI stands for Open Systems Interconnection.
